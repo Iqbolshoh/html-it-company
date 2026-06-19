@@ -7,11 +7,29 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: "class",
         theme: {
           extend: {
             colors: {
               primary: "#3B82F6",
-              dark: "#1E293B",
+              secondary: "#8B5CF6",
+              dark: "#0F172A",
+              darker: "#020617",
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "float-delayed": "float 6s ease-in-out 2s infinite",
+              "float-slow": "float 8s ease-in-out 1s infinite",
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
             },
           },
         },
@@ -21,96 +39,159 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="font-sans antialiased">
+  <body
+    class="font-sans antialiased bg-white dark:bg-dark transition-colors duration-300"
+  >
+    <!-- Loading Screen -->
+    <div
+      id="loadingScreen"
+      class="fixed inset-0 bg-white dark:bg-dark z-[100] flex items-center justify-center transition-opacity duration-500"
+    >
+      <div class="text-center">
+        <div
+          class="w-20 h-20 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"
+        ></div>
+        <p class="text-gray-600 dark:text-gray-400 animate-pulse">
+          Yuklanmoqda...
+        </p>
+      </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div
+      id="cursor"
+      class="hidden lg:block fixed w-6 h-6 border-2 border-blue-600 rounded-full pointer-events-none z-[99] transition-transform duration-100 -translate-x-1/2 -translate-y-1/2"
+    ></div>
+    <div
+      id="cursorDot"
+      class="hidden lg:block fixed w-2 h-2 bg-blue-600 rounded-full pointer-events-none z-[99] transition-transform duration-75 -translate-x-1/2 -translate-y-1/2"
+    ></div>
+
     <!-- Navbar -->
     <nav
-      class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-lg z-50 transition-all duration-300"
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-20">
-          <!-- Logo -->
-          <div class="flex items-center space-x-2">
-            <div
-              class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center"
-            >
-              <i class="fas fa-code text-white text-xl"></i>
+      <div
+        class="bg-white/80 dark:bg-dark/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/50"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-20">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+              <div class="relative">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300"
+                >
+                  <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl blur-lg opacity-50 group-hover:opacity-75 transition-opacity"
+                ></div>
+              </div>
+              <span
+                class="text-2xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+              >
+                TechPro
+              </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-1">
+              <a
+                href="#home"
+                class="nav-link px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-lg transition-all"
+                >Bosh sahifa</a
+              >
+              <a
+                href="#services"
+                class="nav-link px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-lg transition-all"
+                >Xizmatlar</a
+              >
+              <a
+                href="#about"
+                class="nav-link px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-lg transition-all"
+                >Biz haqimizda</a
+              >
+              <a
+                href="#portfolio"
+                class="nav-link px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-lg transition-all"
+                >Portfolio</a
+              >
+              <a
+                href="#contact"
+                class="ml-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300"
+              >
+                Bog'lanish
+              </a>
             </div>
-            <span
-              class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-              >TechPro</span
-            >
-          </div>
 
-          <!-- Desktop Menu -->
-          <div class="hidden md:flex items-center space-x-8">
-            <a
-              href="#home"
-              class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              >Bosh sahifa</a
-            >
-            <a
-              href="#services"
-              class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              >Xizmatlar</a
-            >
-            <a
-              href="#about"
-              class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              >Biz haqimizda</a
-            >
-            <a
-              href="#portfolio"
-              class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
-              >Portfolio</a
-            >
-            <a
-              href="#contact"
-              class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg hover:scale-105 transform transition-all duration-300"
-            >
-              Bog'lanish
-            </a>
-          </div>
+            <!-- Right Side Actions -->
+            <div class="flex items-center space-x-4">
+              <!-- Dark Mode Toggle -->
+              <button
+                id="themeToggle"
+                class="relative w-14 h-7 bg-gray-200 dark:bg-gray-700 rounded-full p-1 transition-colors duration-300 focus:outline-none"
+              >
+                <div
+                  id="themeToggleDot"
+                  class="w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300 flex items-center justify-center"
+                >
+                  <i class="fas fa-sun text-yellow-500 text-xs dark:hidden"></i>
+                  <i
+                    class="fas fa-moon text-blue-300 text-xs hidden dark:block"
+                  ></i>
+                </div>
+              </button>
 
-          <!-- Mobile Menu Button -->
-          <button
-            class="md:hidden text-gray-700 hover:text-blue-600 transition-colors"
-            id="menuBtn"
-          >
-            <i class="fas fa-bars text-2xl"></i>
-          </button>
+              <!-- Mobile Menu Button -->
+              <button
+                id="menuBtn"
+                class="lg:hidden relative w-10 h-10 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              >
+                <i class="fas fa-bars text-2xl"></i>
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Mobile Menu -->
-        <div class="hidden md:hidden pb-4" id="mobileMenu">
-          <div class="flex flex-col space-y-4">
-            <a
-              href="#home"
-              class="text-gray-700 hover:text-blue-600 font-medium"
-              >Bosh sahifa</a
-            >
-            <a
-              href="#services"
-              class="text-gray-700 hover:text-blue-600 font-medium"
-              >Xizmatlar</a
-            >
-            <a
-              href="#about"
-              class="text-gray-700 hover:text-blue-600 font-medium"
-              >Biz haqimizda</a
-            >
-            <a
-              href="#portfolio"
-              class="text-gray-700 hover:text-blue-600 font-medium"
-              >Portfolio</a
-            >
-            <a
-              href="#contact"
-              class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-semibold text-center"
-            >
-              Bog'lanish
-            </a>
-          </div>
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden lg:hidden bg-white/95 dark:bg-dark/95 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-800/50"
+      >
+        <div class="px-4 py-6 space-y-3">
+          <a
+            href="#home"
+            class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-xl transition-all"
+            >Bosh sahifa</a
+          >
+          <a
+            href="#services"
+            class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-xl transition-all"
+            >Xizmatlar</a
+          >
+          <a
+            href="#about"
+            class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-xl transition-all"
+            >Biz haqimizda</a
+          >
+          <a
+            href="#portfolio"
+            class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 font-medium rounded-xl transition-all"
+            >Portfolio</a
+          >
+          <a
+            href="#contact"
+            class="block px-4 py-3 text-center bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl transition-all"
+            >Bog'lanish</a
+          >
         </div>
       </div>
     </nav>
@@ -118,389 +199,718 @@
     <!-- Hero Section -->
     <section
       id="home"
-      class="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 to-blue-50 pt-20"
+      class="relative min-h-screen flex items-center pt-20 overflow-hidden"
     >
-      <div class="absolute inset-0 overflow-hidden">
+      <!-- Background Elements -->
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-dark dark:via-dark dark:to-darker"
+      ></div>
+      <div class="absolute inset-0">
         <div
-          class="absolute top-20 left-10 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"
+          class="absolute top-20 left-10 w-[500px] h-[500px] bg-blue-400/20 dark:bg-blue-400/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-float"
         ></div>
         <div
-          class="absolute top-20 right-10 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"
+          class="absolute top-40 right-10 w-[400px] h-[400px] bg-purple-400/20 dark:bg-purple-400/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-float-delayed"
         ></div>
         <div
-          class="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"
+          class="absolute bottom-20 left-1/2 w-[300px] h-[300px] bg-pink-400/20 dark:bg-pink-400/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-float-slow"
+        ></div>
+      </div>
+
+      <!-- Grid Pattern -->
+      <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]">
+        <div
+          class="h-full w-full bg-[linear-gradient(to_right,#3B82F6_1px,transparent_1px),linear-gradient(to_bottom,#3B82F6_1px,transparent_1px)] bg-[size:4rem_4rem]"
         ></div>
       </div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left Content -->
           <div class="space-y-8">
             <div
-              class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-semibold text-sm"
+              class="inline-flex items-center space-x-2 bg-blue-100/50 dark:bg-blue-900/20 backdrop-blur-sm border border-blue-200/50 dark:border-blue-700/30 px-4 py-2 rounded-full"
             >
-              🚀 O'zbekiston bo'ylab 200+ mijoz
-            </div>
-            <h1 class="text-5xl lg:text-6xl font-extrabold leading-tight">
-              Biznesingiz uchun
-              <span
-                class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-              >
-                IT yechimlar
+              <span class="relative flex h-3 w-3">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+                ></span>
+                <span
+                  class="relative inline-flex rounded-full h-3 w-3 bg-green-500"
+                ></span>
               </span>
+              <span
+                class="text-sm font-semibold text-blue-700 dark:text-blue-400"
+                >200+ muvaffaqiyatli loyiha</span
+              >
+            </div>
+
+            <h1
+              class="text-5xl sm:text-6xl lg:text-7xl font-black leading-tight"
+            >
+              <span class="text-gray-900 dark:text-white">Biznesingizni</span>
+              <br />
+              <span
+                class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
+              >
+                raqamli olamga
+              </span>
+              <br />
+              <span class="text-gray-900 dark:text-white">olib chiqamiz</span>
             </h1>
-            <p class="text-xl text-gray-600 leading-relaxed">
-              Zamonaviy veb-saytlar, mobil ilovalar va dasturiy ta'minot ishlab
-              chiqish. Biznesingizni raqamli dunyoda o'sishiga yordam beramiz.
+
+            <p
+              class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-xl"
+            >
+              Zamonaviy veb-saytlar, mobil ilovalar va dasturiy ta'minot
+              yechimlari bilan biznesingizni keyingi bosqichga olib chiqing.
             </p>
+
             <div class="flex flex-col sm:flex-row gap-4">
               <a
                 href="#contact"
-                class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-full font-semibold text-lg text-center hover:shadow-xl hover:scale-105 transform transition-all duration-300"
+                class="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg text-center hover:shadow-2xl hover:shadow-blue-500/25 transform hover:scale-105 transition-all duration-300"
               >
-                Loyihangizni boshlang
-                <i class="fas fa-arrow-right ml-2"></i>
+                <span>Loyihangizni boshlang</span>
+                <i
+                  class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform inline-block"
+                ></i>
               </a>
               <a
                 href="#portfolio"
-                class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full font-semibold text-lg text-center hover:border-blue-600 hover:text-blue-600 transition-all duration-300"
+                class="group border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 px-8 py-4 rounded-xl font-semibold text-lg text-center hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300"
               >
-                <i class="fas fa-play mr-2"></i>
+                <i
+                  class="fas fa-play mr-2 group-hover:scale-110 transition-transform inline-block"
+                ></i>
                 Ishlarimizni ko'ring
               </a>
             </div>
-            <div class="flex items-center space-x-8 pt-4">
-              <div class="flex -space-x-2">
+
+            <!-- Social Proof -->
+            <div class="flex items-center space-x-8 pt-8">
+              <div class="flex -space-x-3">
                 <img
-                  src="https://ui-avatars.com/api/?name=User1&background=3B82F6&color=fff"
-                  class="w-10 h-10 rounded-full border-2 border-white"
+                  src="https://ui-avatars.com/api/?name=Ali&background=3B82F6&color=fff&bold=true"
+                  class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 ring-2 ring-blue-100 dark:ring-blue-900"
                   alt=""
                 />
                 <img
-                  src="https://ui-avatars.com/api/?name=User2&background=8B5CF6&color=fff"
-                  class="w-10 h-10 rounded-full border-2 border-white"
+                  src="https://ui-avatars.com/api/?name=Vali&background=8B5CF6&color=fff&bold=true"
+                  class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 ring-2 ring-blue-100 dark:ring-blue-900"
                   alt=""
                 />
                 <img
-                  src="https://ui-avatars.com/api/?name=User3&background=EC4899&color=fff"
-                  class="w-10 h-10 rounded-full border-2 border-white"
+                  src="https://ui-avatars.com/api/?name=Sara&background=EC4899&color=fff&bold=true"
+                  class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 ring-2 ring-blue-100 dark:ring-blue-900"
                   alt=""
                 />
+                <div
+                  class="w-12 h-12 rounded-full border-2 border-white dark:border-gray-800 bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center text-white font-bold text-sm ring-2 ring-blue-100 dark:ring-blue-900"
+                >
+                  150+
+                </div>
               </div>
               <div>
-                <div class="flex text-yellow-400">
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-star"></i>
+                <div class="flex text-yellow-400 mb-1">
+                  <i class="fas fa-star text-sm"></i>
+                  <i class="fas fa-star text-sm"></i>
+                  <i class="fas fa-star text-sm"></i>
+                  <i class="fas fa-star text-sm"></i>
+                  <i class="fas fa-star text-sm"></i>
                 </div>
-                <p class="text-sm text-gray-600">150+ mamnun mijozlar</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                  150+ mamnun mijozlar
+                </p>
               </div>
             </div>
           </div>
 
-          <div class="hidden lg:block">
-            <div class="relative">
+          <!-- Right Content - Hero Image/Illustration -->
+          <div class="hidden lg:block relative">
+            <div class="relative animate-float">
+              <!-- Main Card -->
               <div
-                class="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-1"
+                class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8 border border-gray-100 dark:border-gray-700"
               >
-                <div class="bg-gray-900 rounded-3xl p-8">
-                  <div class="flex space-x-2 mb-6">
-                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
-                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                <!-- Browser Mockup -->
+                <div class="flex items-center space-x-2 mb-6">
+                  <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                  <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                  <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                  <div class="flex-1 mx-4">
+                    <div
+                      class="bg-gray-100 dark:bg-gray-700 rounded-full h-2"
+                    ></div>
                   </div>
-                  <div class="space-y-4 font-mono text-sm">
-                    <p class="text-green-400">
-                      $ <span class="text-white">npm install techpro</span>
-                    </p>
-                    <p class="text-gray-400">⠙ Installing packages...</p>
-                    <p class="text-green-400 mt-4">
-                      ✓ <span class="text-white">Success!</span>
-                    </p>
-                    <p class="text-gray-400 mt-2">
-                      Building your digital future...
-                    </p>
-                    <div class="mt-6 space-y-2">
-                      <div class="bg-gray-800 rounded p-3">
-                        <span class="text-purple-400">import</span>
-                        <span class="text-white">{ Future }</span>
-                        <span class="text-purple-400">from</span>
-                        <span class="text-yellow-400">'techpro'</span>
-                      </div>
-                      <div class="bg-gray-800 rounded p-3">
-                        <span class="text-purple-400">const</span>
-                        <span class="text-blue-400">success</span> =
-                        <span class="text-yellow-400">await</span>
-                        <span class="text-white">Future.build()</span>
-                      </div>
+                </div>
+
+                <!-- Code Block -->
+                <div class="space-y-3 font-mono text-sm">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-gray-400">1</span>
+                    <span class="text-purple-600 dark:text-purple-400"
+                      >import</span
+                    >
+                    <span class="text-gray-700 dark:text-gray-300">{</span>
+                    <span class="text-blue-600 dark:text-blue-400"
+                      >DigitalFuture</span
+                    >
+                    <span class="text-gray-700 dark:text-gray-300">}</span>
+                    <span class="text-purple-600 dark:text-purple-400"
+                      >from</span
+                    >
+                    <span class="text-green-600 dark:text-green-400"
+                      >'techpro'</span
+                    >
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-gray-400">2</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-gray-400">3</span>
+                    <span class="text-purple-600 dark:text-purple-400"
+                      >const</span
+                    >
+                    <span class="text-blue-600 dark:text-blue-400"
+                      >success</span
+                    >
+                    <span class="text-gray-700 dark:text-gray-300">=</span>
+                    <span class="text-yellow-600 dark:text-yellow-400"
+                      >await</span
+                    >
+                    <span class="text-blue-600 dark:text-blue-400"
+                      >DigitalFuture</span
+                    >
+                    <span class="text-gray-700 dark:text-gray-300">.</span>
+                    <span class="text-green-600 dark:text-green-400"
+                      >build</span
+                    >
+                    <span class="text-gray-700 dark:text-gray-300">()</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-gray-400">4</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-gray-400">5</span>
+                    <span class="text-gray-500">// ✅ Build complete!</span>
+                  </div>
+                </div>
+
+                <!-- Progress Bars -->
+                <div class="mt-8 space-y-4">
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="text-gray-600 dark:text-gray-400"
+                        >Performance</span
+                      >
+                      <span class="font-bold text-gray-900 dark:text-white"
+                        >98%</span
+                      >
+                    </div>
+                    <div
+                      class="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-gradient-to-r from-blue-600 to-purple-600 rounded-full w-[98%] animate-pulse-slow"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="text-gray-600 dark:text-gray-400"
+                        >Security</span
+                      >
+                      <span class="font-bold text-gray-900 dark:text-white"
+                        >99%</span
+                      >
+                    </div>
+                    <div
+                      class="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-gradient-to-r from-green-600 to-emerald-600 rounded-full w-[99%]"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-sm mb-2">
+                      <span class="text-gray-600 dark:text-gray-400"
+                        >SEO Score</span
+                      >
+                      <span class="font-bold text-gray-900 dark:text-white"
+                        >100%</span
+                      >
+                    </div>
+                    <div
+                      class="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-gradient-to-r from-yellow-600 to-orange-600 rounded-full w-full"
+                      ></div>
                     </div>
                   </div>
                 </div>
               </div>
+
+              <!-- Floating Badge -->
               <div
-                class="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl p-4 animate-bounce"
+                class="absolute -top-6 -right-6 bg-gradient-to-r from-green-600 to-emerald-600 text-white p-4 rounded-2xl shadow-2xl animate-float-delayed"
               >
                 <div class="flex items-center space-x-3">
                   <div
-                    class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center"
+                    class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"
                   >
-                    <i class="fas fa-check text-green-600 text-xl"></i>
+                    <i class="fas fa-trophy text-xl"></i>
                   </div>
                   <div>
-                    <p class="font-bold text-gray-900">24/7</p>
-                    <p class="text-sm text-gray-600">Texnik yordam</p>
+                    <p class="text-sm font-medium">Top Rated</p>
+                    <p class="text-2xl font-black">2024</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Chat -->
+              <div
+                class="absolute -bottom-4 -left-6 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-2xl animate-float-slow"
+              >
+                <div class="flex items-start space-x-3">
+                  <div
+                    class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-robot text-white"></i>
+                  </div>
+                  <div
+                    class="bg-gray-100 dark:bg-gray-700 rounded-2xl rounded-tl-none p-3"
+                  >
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                      Loyihangiz tayyor! 🚀
+                    </p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      2 daqiqa oldin
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+      >
+        <div
+          class="w-8 h-12 border-2 border-gray-400 dark:border-gray-600 rounded-full flex items-start justify-center p-1"
+        >
+          <div class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
         </div>
       </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="services"
+      class="py-24 bg-white dark:bg-dark relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-gray-50/50 to-transparent dark:from-gray-900/50 pointer-events-none"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
         <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Bizning
+          <span
+            class="text-blue-600 dark:text-blue-400 font-semibold text-sm tracking-widest uppercase"
+            >Xizmatlar</span
+          >
+          <h2
+            class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white mt-4 mb-6"
+          >
+            Siz uchun
             <span
               class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-              >xizmatlar</span
+              >eng yaxshi</span
             >
+            yechimlar
           </h2>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Biznesingiz ehtiyojlariga mos keng qamrovli IT xizmatlar
+          <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+            Har bir biznes uchun individual yondashuv va zamonaviy
+            texnologiyalar
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Service 1 -->
+        <!-- Services Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service Card 1 -->
           <div
-            class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 border border-gray-100 hover:border-blue-200"
+            class="group relative bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-gray-700 hover:border-blue-200 dark:hover:border-blue-700 hover:-translate-y-2"
           >
             <div
-              class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-400 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-            >
-              <i class="fas fa-globe text-white text-2xl"></i>
+              class="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+            <div class="relative">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-400 rounded-2xl flex items-center justify-center mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg shadow-blue-500/25"
+              >
+                <i class="fas fa-globe text-white text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                Veb-saytlar
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6">
+                SEO optimallashtirilgan, tezkor va zamonaviy veb-saytlar.
+                Landing page, korporativ sayt, e-commerce va boshqa barcha
+                turdagi veb-saytlar.
+              </p>
+              <ul class="space-y-3">
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Responsive dizayn</span>
+                </li>
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>SEO optimallashtirish</span>
+                </li>
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Google PageSpeed 95+</span>
+                </li>
+              </ul>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">Veb-saytlar</h3>
-            <p class="text-gray-600 mb-6">
-              Zamonaviy va tezkor veb-saytlar. Landing page, korporativ sayt,
-              e-commerce va boshqalar.
-            </p>
-            <ul class="space-y-3 mb-6">
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Responsive dizayn
-              </li>
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                SEO optimizatsiya
-              </li>
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Tez yuklanish
-              </li>
-            </ul>
           </div>
 
-          <!-- Service 2 -->
+          <!-- Service Card 2 -->
           <div
-            class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 border border-gray-100 hover:border-purple-200"
+            class="group relative bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-gray-700 hover:border-purple-200 dark:hover:border-purple-700 hover:-translate-y-2"
           >
             <div
-              class="w-16 h-16 bg-gradient-to-br from-purple-600 to-purple-400 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-            >
-              <i class="fas fa-mobile-alt text-white text-2xl"></i>
+              class="absolute inset-0 bg-gradient-to-br from-purple-600/5 to-pink-600/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+            <div class="relative">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-purple-600 to-purple-400 rounded-2xl flex items-center justify-center mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg shadow-purple-500/25"
+              >
+                <i class="fas fa-mobile-alt text-white text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                Mobil ilovalar
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6">
+                iOS va Android uchun native hamda cross-platform mobil ilovalar.
+                React Native va Flutter texnologiyalari.
+              </p>
+              <ul class="space-y-3">
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Native performance</span>
+                </li>
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Chiroyli UI/UX dizayn</span>
+                </li>
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Push notification tizimi</span>
+                </li>
+              </ul>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">
-              Mobil ilovalar
-            </h3>
-            <p class="text-gray-600 mb-6">
-              iOS va Android uchun native va cross-platform mobil ilovalar
-              ishlab chiqish.
-            </p>
-            <ul class="space-y-3 mb-6">
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Native performans
-              </li>
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Chiroyli UI/UX
-              </li>
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Push notification
-              </li>
-            </ul>
           </div>
 
-          <!-- Service 3 -->
+          <!-- Service Card 3 -->
           <div
-            class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 border border-gray-100 hover:border-pink-200"
+            class="group relative bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-gray-700 hover:border-pink-200 dark:hover:border-pink-700 hover:-translate-y-2"
           >
             <div
-              class="w-16 h-16 bg-gradient-to-br from-pink-600 to-pink-400 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
-            >
-              <i class="fas fa-server text-white text-2xl"></i>
+              class="absolute inset-0 bg-gradient-to-br from-pink-600/5 to-red-600/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+            <div class="relative">
+              <div
+                class="w-16 h-16 bg-gradient-to-br from-pink-600 to-pink-400 rounded-2xl flex items-center justify-center mb-6 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg shadow-pink-500/25"
+              >
+                <i class="fas fa-server text-white text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                Backend tizimlar
+              </h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6">
+                Kuchli va xavfsiz backend infratuzilma. API lar, ma'lumotlar
+                bazasi boshqaruvi va cloud deployment xizmatlari.
+              </p>
+              <ul class="space-y-3">
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Mikroservis arxitektura</span>
+                </li>
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>REST/GraphQL API</span>
+                </li>
+                <li class="flex items-center text-gray-700 dark:text-gray-300">
+                  <i
+                    class="fas fa-check-circle text-green-500 mr-3 text-lg"
+                  ></i>
+                  <span>Cloud hosting (AWS, Vercel)</span>
+                </li>
+              </ul>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">
-              Backend tizimlar
-            </h3>
-            <p class="text-gray-600 mb-6">
-              Murakkab backend tizimlar, API lar va ma'lumotlar bazasi
-              yechimlari.
-            </p>
-            <ul class="space-y-3 mb-6">
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Mikroservis arxitektura
-              </li>
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                REST/GraphQL API
-              </li>
-              <li class="flex items-center text-gray-700">
-                <i class="fas fa-check text-green-500 mr-2"></i>
-                Cloud deployment
-              </li>
-            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Stats Counter Section -->
+    <section
+      class="py-24 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2760%27%20height%3D%2760%27%20viewBox%3D%270%200%2060%2060%27%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%3E%3Cg%20fill%3D%27none%27%20fill-rule%3D%27evenodd%27%3E%3Cg%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.05%27%3E%3Cpath%20d%3D%27M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-          <div class="text-white">
-            <div class="text-5xl font-bold mb-2">200+</div>
-            <div class="text-blue-100">Loyihalar</div>
+          <div class="group">
+            <div
+              class="text-5xl lg:text-6xl font-black text-white mb-2 counter"
+              data-target="200"
+            >
+              0
+            </div>
+            <div
+              class="text-blue-100 text-lg font-medium group-hover:text-white transition-colors"
+            >
+              Loyihalar
+            </div>
           </div>
-          <div class="text-white">
-            <div class="text-5xl font-bold mb-2">150+</div>
-            <div class="text-blue-100">Mamnun mijozlar</div>
+          <div class="group">
+            <div
+              class="text-5xl lg:text-6xl font-black text-white mb-2 counter"
+              data-target="150"
+            >
+              0
+            </div>
+            <div
+              class="text-blue-100 text-lg font-medium group-hover:text-white transition-colors"
+            >
+              Mamnun mijozlar
+            </div>
           </div>
-          <div class="text-white">
-            <div class="text-5xl font-bold mb-2">5+</div>
-            <div class="text-blue-100">Yillik tajriba</div>
+          <div class="group">
+            <div
+              class="text-5xl lg:text-6xl font-black text-white mb-2 counter"
+              data-target="7"
+            >
+              0
+            </div>
+            <div
+              class="text-blue-100 text-lg font-medium group-hover:text-white transition-colors"
+            >
+              Yillik tajriba
+            </div>
           </div>
-          <div class="text-white">
-            <div class="text-5xl font-bold mb-2">50+</div>
-            <div class="text-blue-100">Jamoa a'zolari</div>
+          <div class="group">
+            <div
+              class="text-5xl lg:text-6xl font-black text-white mb-2 counter"
+              data-target="50"
+            >
+              0
+            </div>
+            <div
+              class="text-blue-100 text-lg font-medium group-hover:text-white transition-colors"
+            >
+              Jamoa a'zolari
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20 bg-gray-50">
+    <section id="portfolio" class="py-24 bg-gray-50 dark:bg-darker">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Bizning
+          <span
+            class="text-blue-600 dark:text-blue-400 font-semibold text-sm tracking-widest uppercase"
+            >Portfolio</span
+          >
+          <h2
+            class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white mt-4 mb-6"
+          >
+            Oxirgi
             <span
               class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
               >ishlarimiz</span
             >
           </h2>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Oxirgi loyihalarimizdan namunalar
+          <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+            Mijozlarimiz uchun yaratgan eng so'nggi loyihalarimiz bilan
+            tanishing
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Portfolio Item 1 -->
           <div
-            class="group relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300"
+            class="group relative bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
           >
-            <div
-              class="h-64 bg-gradient-to-br from-blue-400 to-purple-400 relative overflow-hidden"
-            >
-              <div class="absolute inset-0 flex items-center justify-center">
-                <i
-                  class="fas fa-shopping-cart text-white text-6xl opacity-50"
-                ></i>
-              </div>
+            <div class="relative h-64 overflow-hidden">
               <div
-                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center"
+                class="absolute inset-0 bg-gradient-to-br from-blue-600 to-cyan-600"
+              >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fas fa-shopping-cart text-white/30 text-7xl"></i>
+                </div>
+              </div>
+              <img
+                src="https://picsum.photos/600/400?random=1"
+                alt="E-Commerce"
+                class="w-full h-full object-cover opacity-0 group-hover:opacity-30 transition-opacity"
+                onerror="this.style.display = 'none'"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
               >
                 <button
-                  class="bg-white text-gray-900 px-6 py-3 rounded-full font-semibold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                  class="w-full bg-white text-gray-900 px-6 py-3 rounded-xl font-semibold transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
                 >
+                  <i class="fas fa-external-link-alt mr-2"></i>
                   Batafsil ko'rish
                 </button>
               </div>
             </div>
             <div class="p-6">
-              <span class="text-blue-600 font-semibold">E-Commerce</span>
-              <h3 class="text-xl font-bold text-gray-900 mt-2">
+              <div class="flex items-center space-x-3 mb-3">
+                <span
+                  class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-semibold rounded-full"
+                  >E-Commerce</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-full"
+                  >2024</span
+                >
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
                 Online do'kon platformasi
               </h3>
-              <p class="text-gray-600 mt-2">
-                To'liq funksional e-commerce yechim
+              <p class="text-gray-600 dark:text-gray-400">
+                To'liq funksional e-commerce yechim, to'lov tizimlari bilan
+                integratsiya
               </p>
             </div>
           </div>
 
+          <!-- Portfolio Item 2 -->
           <div
-            class="group relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300"
+            class="group relative bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
           >
-            <div
-              class="h-64 bg-gradient-to-br from-purple-400 to-pink-400 relative overflow-hidden"
-            >
-              <div class="absolute inset-0 flex items-center justify-center">
-                <i class="fas fa-hospital text-white text-6xl opacity-50"></i>
-              </div>
+            <div class="relative h-64 overflow-hidden">
               <div
-                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center"
+                class="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600"
+              >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fas fa-hospital text-white/30 text-7xl"></i>
+                </div>
+              </div>
+              <img
+                src="https://picsum.photos/600/400?random=2"
+                alt="MedTech"
+                class="w-full h-full object-cover opacity-0 group-hover:opacity-30 transition-opacity"
+                onerror="this.style.display = 'none'"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
               >
                 <button
-                  class="bg-white text-gray-900 px-6 py-3 rounded-full font-semibold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                  class="w-full bg-white text-gray-900 px-6 py-3 rounded-xl font-semibold transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
                 >
+                  <i class="fas fa-external-link-alt mr-2"></i>
                   Batafsil ko'rish
                 </button>
               </div>
             </div>
             <div class="p-6">
-              <span class="text-purple-600 font-semibold">MedTech</span>
-              <h3 class="text-xl font-bold text-gray-900 mt-2">
+              <div class="flex items-center space-x-3 mb-3">
+                <span
+                  class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-semibold rounded-full"
+                  >MedTech</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-full"
+                  >2024</span
+                >
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
                 Klinika boshqaruv tizimi
               </h3>
-              <p class="text-gray-600 mt-2">Bemorlar va qabulni boshqarish</p>
+              <p class="text-gray-600 dark:text-gray-400">
+                Bemorlar, qabul va retseptlarni boshqarish uchun kompleks tizim
+              </p>
             </div>
           </div>
 
+          <!-- Portfolio Item 3 -->
           <div
-            class="group relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300"
+            class="group relative bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
           >
-            <div
-              class="h-64 bg-gradient-to-br from-green-400 to-blue-400 relative overflow-hidden"
-            >
-              <div class="absolute inset-0 flex items-center justify-center">
-                <i
-                  class="fas fa-graduation-cap text-white text-6xl opacity-50"
-                ></i>
-              </div>
+            <div class="relative h-64 overflow-hidden">
               <div
-                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center"
+                class="absolute inset-0 bg-gradient-to-br from-green-600 to-teal-600"
+              >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i class="fas fa-graduation-cap text-white/30 text-7xl"></i>
+                </div>
+              </div>
+              <img
+                src="https://picsum.photos/600/400?random=3"
+                alt="EdTech"
+                class="w-full h-full object-cover opacity-0 group-hover:opacity-30 transition-opacity"
+                onerror="this.style.display = 'none'"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6"
               >
                 <button
-                  class="bg-white text-gray-900 px-6 py-3 rounded-full font-semibold opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                  class="w-full bg-white text-gray-900 px-6 py-3 rounded-xl font-semibold transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
                 >
+                  <i class="fas fa-external-link-alt mr-2"></i>
                   Batafsil ko'rish
                 </button>
               </div>
             </div>
             <div class="p-6">
-              <span class="text-green-600 font-semibold">EdTech</span>
-              <h3 class="text-xl font-bold text-gray-900 mt-2">
+              <div class="flex items-center space-x-3 mb-3">
+                <span
+                  class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-full"
+                  >EdTech</span
+                >
+                <span
+                  class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-full"
+                  >2023</span
+                >
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
                 Online ta'lim platformasi
               </h3>
-              <p class="text-gray-600 mt-2">Interaktiv o'quv kurslari</p>
+              <p class="text-gray-600 dark:text-gray-400">
+                Interaktiv video darslar, testlar va sertifikat tizimi
+              </p>
             </div>
           </div>
         </div>
@@ -508,95 +918,139 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
+    <section id="about" class="py-24 bg-white dark:bg-dark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <span
+              class="text-blue-600 dark:text-blue-400 font-semibold text-sm tracking-widest uppercase"
+              >Biz haqimizda</span
+            >
+            <h2
+              class="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white mt-4 mb-6"
+            >
               Nega aynan
               <span
                 class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-                >biz?</span
+                >bizni</span
               >
+              tanlashadi?
             </h2>
-            <div class="space-y-4">
-              <div class="flex items-start space-x-4">
+            <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">
+              5+ yillik tajriba va 200+ muvaffaqiyatli loyiha bilan biz sizning
+              ishonchli IT hamkoringizmiz.
+            </p>
+
+            <div class="space-y-6">
+              <div class="flex items-start space-x-4 group">
                 <div
-                  class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"
                 >
-                  <i class="fas fa-rocket text-blue-600 text-xl"></i>
+                  <i
+                    class="fas fa-rocket text-blue-600 dark:text-blue-400 text-xl"
+                  ></i>
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-gray-900">
+                  <h4
+                    class="text-xl font-bold text-gray-900 dark:text-white mb-2"
+                  >
                     Tezkor ishlab chiqish
                   </h4>
-                  <p class="text-gray-600 mt-1">
-                    Zamonaviy texnologiyalar yordamida loyihalarni qisqa
-                    muddatda yetkazib beramiz.
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Zamonaviy texnologiyalar va Agile metodologiyasi yordamida
+                    loyihalarni qisqa muddatda yetkazib beramiz.
                   </p>
                 </div>
               </div>
-              <div class="flex items-start space-x-4">
+              <div class="flex items-start space-x-4 group">
                 <div
-                  class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"
                 >
-                  <i class="fas fa-shield-alt text-purple-600 text-xl"></i>
+                  <i
+                    class="fas fa-shield-haltered text-purple-600 dark:text-purple-400 text-xl"
+                  ></i>
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-gray-900">
+                  <h4
+                    class="text-xl font-bold text-gray-900 dark:text-white mb-2"
+                  >
                     Ishonchli xavfsizlik
                   </h4>
-                  <p class="text-gray-600 mt-1">
-                    Ma'lumotlaringiz xavfsizligi biz uchun eng muhim ustuvorlik.
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Ma'lumotlaringiz xavfsizligi va himoyasi biz uchun eng muhim
+                    ustuvorlik.
                   </p>
                 </div>
               </div>
-              <div class="flex items-start space-x-4">
+              <div class="flex items-start space-x-4 group">
                 <div
-                  class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  class="w-14 h-14 bg-pink-100 dark:bg-pink-900/30 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"
                 >
-                  <i class="fas fa-headset text-pink-600 text-xl"></i>
+                  <i
+                    class="fas fa-headset text-pink-600 dark:text-pink-400 text-xl"
+                  ></i>
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-gray-900">
+                  <h4
+                    class="text-xl font-bold text-gray-900 dark:text-white mb-2"
+                  >
                     24/7 Texnik yordam
                   </h4>
-                  <p class="text-gray-600 mt-1">
-                    Har qanday muammoda jamoamiz sizga yordam berishga tayyor.
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Loyiha yakunlangandan keyin ham texnik yordam va maslahatlar
+                    berishda davom etamiz.
                   </p>
                 </div>
               </div>
             </div>
           </div>
+
           <div class="relative">
             <div
-              class="bg-gradient-to-br from-blue-600 to-purple-600 rounded-3xl p-8 text-white"
+              class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 rounded-3xl p-10 text-white relative overflow-hidden shadow-2xl"
             >
-              <h3 class="text-3xl font-bold mb-6">Texnologiyalarimiz</h3>
-              <div class="grid grid-cols-2 gap-4">
-                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-                  <i class="fab fa-react text-3xl mb-2"></i>
-                  <p class="font-semibold">React</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-                  <i class="fab fa-vuejs text-3xl mb-2"></i>
-                  <p class="font-semibold">Vue.js</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-                  <i class="fab fa-node text-3xl mb-2"></i>
-                  <p class="font-semibold">Node.js</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-                  <i class="fab fa-python text-3xl mb-2"></i>
-                  <p class="font-semibold">Python</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-                  <i class="fas fa-database text-3xl mb-2"></i>
-                  <p class="font-semibold">PostgreSQL</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-                  <i class="fab fa-aws text-3xl mb-2"></i>
-                  <p class="font-semibold">AWS</p>
+              <div class="absolute inset-0 bg-black/10"></div>
+              <div class="relative">
+                <h3 class="text-3xl font-black mb-8 text-center">
+                  Texnologiyalarimiz
+                </h3>
+                <div class="grid grid-cols-3 gap-4">
+                  <div
+                    class="text-center p-4 bg-white/10 backdrop-blur rounded-2xl hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <i class="fab fa-react text-4xl mb-3"></i>
+                    <p class="font-semibold text-sm">React</p>
+                  </div>
+                  <div
+                    class="text-center p-4 bg-white/10 backdrop-blur rounded-2xl hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <i class="fab fa-vuejs text-4xl mb-3"></i>
+                    <p class="font-semibold text-sm">Vue.js</p>
+                  </div>
+                  <div
+                    class="text-center p-4 bg-white/10 backdrop-blur rounded-2xl hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <i class="fab fa-node-js text-4xl mb-3"></i>
+                    <p class="font-semibold text-sm">Node.js</p>
+                  </div>
+                  <div
+                    class="text-center p-4 bg-white/10 backdrop-blur rounded-2xl hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <i class="fab fa-python text-4xl mb-3"></i>
+                    <p class="font-semibold text-sm">Python</p>
+                  </div>
+                  <div
+                    class="text-center p-4 bg-white/10 backdrop-blur rounded-2xl hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <i class="fas fa-database text-4xl mb-3"></i>
+                    <p class="font-semibold text-sm">PostgreSQL</p>
+                  </div>
+                  <div
+                    class="text-center p-4 bg-white/10 backdrop-blur rounded-2xl hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
+                  >
+                    <i class="fab fa-aws text-4xl mb-3"></i>
+                    <p class="font-semibold text-sm">AWS</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -606,104 +1060,198 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gray-50">
+    <section id="contact" class="py-24 bg-gray-50 dark:bg-darker">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
-          <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Biz bilan
+          <span
+            class="text-blue-600 dark:text-blue-400 font-semibold text-sm tracking-widest uppercase"
+            >Bog'lanish</span
+          >
+          <h2
+            class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white mt-4 mb-6"
+          >
+            Loyihangizni
             <span
               class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-              >bog'laning</span
+              >boshlaymizmi?</span
             >
           </h2>
-          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-            Loyihangiz haqida gaplashamiz va sizga eng yaxshi yechimni taklif
-            qilamiz
+          <p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+            Biz bilan bog'laning va biznesingiz uchun eng yaxshi IT yechimni
+            birgalikda yaratamiz
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-12 items-start">
-          <div class="bg-white rounded-2xl shadow-xl p-8">
-            <form class="space-y-6">
-              <div>
-                <label class="block text-gray-700 font-semibold mb-2"
-                  >Ismingiz</label
-                >
-                <input
-                  type="text"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-600 transition-colors"
-                  placeholder="Ismingizni kiriting"
-                />
-              </div>
-              <div>
-                <label class="block text-gray-700 font-semibold mb-2"
-                  >Email</label
-                >
-                <input
-                  type="email"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-600 transition-colors"
-                  placeholder="email@example.com"
-                />
-              </div>
-              <div>
-                <label class="block text-gray-700 font-semibold mb-2"
-                  >Xabar</label
-                >
-                <textarea
-                  rows="4"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-600 transition-colors"
-                  placeholder="Xabaringizni yozing..."
-                ></textarea>
-              </div>
-              <button
-                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300"
-              >
-                Yuborish
-                <i class="fas fa-paper-plane ml-2"></i>
-              </button>
-            </form>
-          </div>
-
-          <div class="space-y-8">
-            <div class="bg-white rounded-2xl shadow-xl p-8">
-              <div class="flex items-center space-x-4">
-                <div
-                  class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center"
-                >
-                  <i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i>
+        <div class="grid lg:grid-cols-5 gap-8">
+          <!-- Contact Form -->
+          <div class="lg:col-span-3">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 lg:p-10"
+            >
+              <form class="space-y-6">
+                <div class="grid sm:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="block text-gray-700 dark:text-gray-300 font-semibold mb-2"
+                      >Ismingiz *</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:border-transparent text-gray-900 dark:text-white transition-all"
+                      placeholder="Ismingizni kiriting"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-gray-700 dark:text-gray-300 font-semibold mb-2"
+                      >Email *</label
+                    >
+                    <input
+                      type="email"
+                      class="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:border-transparent text-gray-900 dark:text-white transition-all"
+                      placeholder="email@example.com"
+                      required
+                    />
+                  </div>
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-gray-900">Manzil</h4>
-                  <p class="text-gray-600">
-                    Toshkent sh., Amir Temur ko'chasi, 123
+                  <label
+                    class="block text-gray-700 dark:text-gray-300 font-semibold mb-2"
+                    >Telefon raqamingiz</label
+                  >
+                  <input
+                    type="tel"
+                    class="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:border-transparent text-gray-900 dark:text-white transition-all"
+                    placeholder="+998 XX XXX XX XX"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-gray-700 dark:text-gray-300 font-semibold mb-2"
+                    >Xabar *</label
+                  >
+                  <textarea
+                    rows="5"
+                    class="w-full px-4 py-3.5 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:border-transparent text-gray-900 dark:text-white transition-all resize-none"
+                    placeholder="Loyihangiz haqida qisqacha ma'lumot bering..."
+                    required
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-2xl hover:shadow-blue-500/25 transform hover:scale-[1.02] transition-all duration-300"
+                >
+                  <i class="fas fa-paper-plane mr-2"></i>
+                  Yuborish
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="lg:col-span-2 space-y-6">
+            <div
+              class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 hover:shadow-2xl transition-all hover:-translate-y-1"
+            >
+              <div class="flex items-center space-x-4">
+                <div
+                  class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center"
+                >
+                  <i
+                    class="fas fa-map-marker-alt text-blue-600 dark:text-blue-400 text-xl"
+                  ></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-gray-900 dark:text-white">
+                    Manzil
+                  </h4>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Toshkent sh., Amir Temur ko'chasi, 123-bino
                   </p>
                 </div>
               </div>
             </div>
-            <div class="bg-white rounded-2xl shadow-xl p-8">
+
+            <div
+              class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 hover:shadow-2xl transition-all hover:-translate-y-1"
+            >
               <div class="flex items-center space-x-4">
                 <div
-                  class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center"
+                  class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center"
                 >
-                  <i class="fas fa-phone text-purple-600 text-2xl"></i>
+                  <i
+                    class="fas fa-phone text-purple-600 dark:text-purple-400 text-xl"
+                  ></i>
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-gray-900">Telefon</h4>
-                  <p class="text-gray-600">+998 90 123 45 67</p>
+                  <h4 class="text-lg font-bold text-gray-900 dark:text-white">
+                    Telefon
+                  </h4>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    +998 90 123 45 67
+                  </p>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    +998 93 765 43 21
+                  </p>
                 </div>
               </div>
             </div>
-            <div class="bg-white rounded-2xl shadow-xl p-8">
+
+            <div
+              class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 hover:shadow-2xl transition-all hover:-translate-y-1"
+            >
               <div class="flex items-center space-x-4">
                 <div
-                  class="w-16 h-16 bg-pink-100 rounded-xl flex items-center justify-center"
+                  class="w-14 h-14 bg-pink-100 dark:bg-pink-900/30 rounded-2xl flex items-center justify-center"
                 >
-                  <i class="fas fa-envelope text-pink-600 text-2xl"></i>
+                  <i
+                    class="fas fa-envelope text-pink-600 dark:text-pink-400 text-xl"
+                  ></i>
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-gray-900">Email</h4>
-                  <p class="text-gray-600">info@techpro.uz</p>
+                  <h4 class="text-lg font-bold text-gray-900 dark:text-white">
+                    Email
+                  </h4>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    info@techpro.uz
+                  </p>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    support@techpro.uz
+                  </p>
                 </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8">
+              <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-4">
+                Ijtimoiy tarmoqlar
+              </h4>
+              <div class="flex space-x-3">
+                <a
+                  href="#"
+                  class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-600 dark:hover:bg-blue-600 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400 hover:text-white transition-all transform hover:scale-110"
+                >
+                  <i class="fab fa-telegram text-xl"></i>
+                </a>
+                <a
+                  href="#"
+                  class="w-12 h-12 bg-pink-100 dark:bg-pink-900/30 hover:bg-pink-600 dark:hover:bg-pink-600 rounded-xl flex items-center justify-center text-pink-600 dark:text-pink-400 hover:text-white transition-all transform hover:scale-110"
+                >
+                  <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a
+                  href="#"
+                  class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 hover:bg-blue-700 dark:hover:bg-blue-700 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400 hover:text-white transition-all transform hover:scale-110"
+                >
+                  <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a
+                  href="#"
+                  class="w-12 h-12 bg-gray-100 dark:bg-gray-700 hover:bg-gray-900 dark:hover:bg-gray-900 rounded-xl flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-white transition-all transform hover:scale-110"
+                >
+                  <i class="fab fa-github text-xl"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -712,117 +1260,155 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
+    <footer class="bg-gray-900 dark:bg-black text-white py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-4 gap-8">
-          <div class="col-span-2">
-            <div class="flex items-center space-x-2 mb-4">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div class="lg:col-span-2">
+            <div class="flex items-center space-x-3 mb-6">
               <div
-                class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center"
+                class="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center"
               >
                 <i class="fas fa-code text-white text-xl"></i>
               </div>
-              <span class="text-2xl font-bold">TechPro</span>
+              <span class="text-2xl font-black">TechPro</span>
             </div>
-            <p class="text-gray-400 max-w-md">
+            <p class="text-gray-400 max-w-md leading-relaxed">
               Biznesingiz uchun zamonaviy IT yechimlar. Veb-saytlar, mobil
-              ilovalar va dasturiy ta'minot ishlab chiqish.
+              ilovalar va dasturiy ta'minot ishlab chiqish bo'yicha 5+ yillik
+              tajriba.
             </p>
           </div>
+
           <div>
-            <h4 class="text-lg font-bold mb-4">Havolalar</h4>
-            <ul class="space-y-2">
+            <h4 class="text-lg font-bold mb-6">Tezkor havolalar</h4>
+            <ul class="space-y-3">
               <li>
                 <a
                   href="#home"
-                  class="text-gray-400 hover:text-white transition-colors"
-                  >Bosh sahifa</a
+                  class="text-gray-400 hover:text-white transition-colors flex items-center"
+                  ><i class="fas fa-chevron-right text-xs mr-2"></i>Bosh
+                  sahifa</a
                 >
               </li>
               <li>
                 <a
                   href="#services"
-                  class="text-gray-400 hover:text-white transition-colors"
-                  >Xizmatlar</a
+                  class="text-gray-400 hover:text-white transition-colors flex items-center"
+                  ><i class="fas fa-chevron-right text-xs mr-2"></i>Xizmatlar</a
                 >
               </li>
               <li>
                 <a
                   href="#about"
-                  class="text-gray-400 hover:text-white transition-colors"
-                  >Biz haqimizda</a
+                  class="text-gray-400 hover:text-white transition-colors flex items-center"
+                  ><i class="fas fa-chevron-right text-xs mr-2"></i>Biz
+                  haqimizda</a
                 >
               </li>
               <li>
                 <a
                   href="#portfolio"
-                  class="text-gray-400 hover:text-white transition-colors"
-                  >Portfolio</a
+                  class="text-gray-400 hover:text-white transition-colors flex items-center"
+                  ><i class="fas fa-chevron-right text-xs mr-2"></i>Portfolio</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-400 hover:text-white transition-colors flex items-center"
+                  ><i class="fas fa-chevron-right text-xs mr-2"></i
+                  >Bog'lanish</a
                 >
               </li>
             </ul>
           </div>
+
           <div>
-            <h4 class="text-lg font-bold mb-4">Ijtimoiy tarmoqlar</h4>
-            <div class="flex space-x-4">
-              <a
-                href="#"
-                class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-blue-600 transition-colors"
+            <h4 class="text-lg font-bold mb-6">Yangiliklarga obuna bo'ling</h4>
+            <p class="text-gray-400 mb-4">
+              Eng so'nggi yangiliklar va maxsus takliflar haqida birinchi bo'lib
+              xabardor bo'ling.
+            </p>
+            <form class="flex">
+              <input
+                type="email"
+                placeholder="Email manzilingiz"
+                class="flex-1 px-4 py-3 bg-gray-800 dark:bg-gray-900 border border-gray-700 rounded-l-xl focus:outline-none focus:border-blue-600 text-white"
+              />
+              <button
+                class="bg-gradient-to-r from-blue-600 to-purple-600 px-4 rounded-r-xl hover:opacity-90 transition-opacity"
               >
-                <i class="fab fa-telegram text-xl"></i>
-              </a>
-              <a
-                href="#"
-                class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-blue-600 transition-colors"
-              >
-                <i class="fab fa-instagram text-xl"></i>
-              </a>
-              <a
-                href="#"
-                class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-blue-600 transition-colors"
-              >
-                <i class="fab fa-linkedin text-xl"></i>
-              </a>
-            </div>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
           </div>
         </div>
+
         <div
-          class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400"
+          class="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center"
         >
-          <p>&copy; 2024 TechPro. Barcha huquqlar himoyalangan.</p>
+          <p class="text-gray-400 text-center sm:text-left">
+            &copy; 2024 TechPro. Barcha huquqlar himoyalangan.
+          </p>
+          <div class="flex items-center space-x-4 mt-4 sm:mt-0">
+            <a href="#" class="text-gray-400 hover:text-white text-sm"
+              >Privacy Policy</a
+            >
+            <span class="text-gray-600">|</span>
+            <a href="#" class="text-gray-400 hover:text-white text-sm"
+              >Terms of Service</a
+            >
+          </div>
         </div>
       </div>
     </footer>
 
-    <!-- Custom Styles -->
-    <style>
-      @keyframes blob {
-        0% {
-          transform: translate(0px, 0px) scale(1);
-        }
-        33% {
-          transform: translate(30px, -50px) scale(1.1);
-        }
-        66% {
-          transform: translate(-20px, 20px) scale(0.9);
-        }
-        100% {
-          transform: translate(0px, 0px) scale(1);
-        }
-      }
-      .animate-blob {
-        animation: blob 7s infinite;
-      }
-      .animation-delay-2000 {
-        animation-delay: 2s;
-      }
-      .animation-delay-4000 {
-        animation-delay: 4s;
-      }
-    </style>
+    <!-- Back to Top Button -->
+    <button
+      id="backToTop"
+      class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-2xl shadow-2xl hover:shadow-blue-500/25 transform hover:scale-110 transition-all duration-300 opacity-0 invisible z-50 flex items-center justify-center"
+    >
+      <i class="fas fa-arrow-up text-xl"></i>
+    </button>
 
-    <!-- Mobile Menu Script -->
     <script>
+      // Loading Screen
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loadingScreen").style.opacity = "0";
+          setTimeout(() => {
+            document.getElementById("loadingScreen").style.display = "none";
+          }, 500);
+        }, 1000);
+      });
+
+      // Dark Mode Toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const themeToggleDot = document.getElementById("themeToggleDot");
+
+      // Check saved theme
+      if (
+        localStorage.getItem("theme") === "dark" ||
+        (!localStorage.getItem("theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+        themeToggleDot.style.transform = "translateX(28px)";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        if (document.documentElement.classList.contains("dark")) {
+          document.documentElement.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+          themeToggleDot.style.transform = "translateX(0)";
+        } else {
+          document.documentElement.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+          themeToggleDot.style.transform = "translateX(28px)";
+        }
+      });
+
+      // Mobile Menu
       const menuBtn = document.getElementById("menuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
 
@@ -830,11 +1416,141 @@
         mobileMenu.classList.toggle("hidden");
       });
 
-      // Close mobile menu on link click
       mobileMenu.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
           mobileMenu.classList.add("hidden");
         });
+      });
+
+      // Navbar Scroll Effect
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 100) {
+          navbar.style.transform =
+            currentScroll > lastScroll ? "translateY(-100%)" : "translateY(0)";
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Back to Top Button
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.pageYOffset > 500) {
+          backToTop.classList.remove("opacity-0", "invisible");
+          backToTop.classList.add("opacity-100", "visible");
+        } else {
+          backToTop.classList.add("opacity-0", "invisible");
+          backToTop.classList.remove("opacity-100", "visible");
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Counter Animation
+      const counters = document.querySelectorAll(".counter");
+      let animated = false;
+
+      function animateCounters() {
+        counters.forEach((counter) => {
+          const target = +counter.getAttribute("data-target");
+          const duration = 2000;
+          const start = 0;
+          const startTime = performance.now();
+
+          function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeInOut =
+              progress < 0.5
+                ? 2 * progress * progress
+                : -1 + (4 - 2 * progress) * progress;
+
+            counter.textContent = Math.floor(easeInOut * target) + "+";
+
+            if (progress < 1) {
+              requestAnimationFrame(update);
+            }
+          }
+
+          requestAnimationFrame(update);
+        });
+      }
+
+      // Intersection Observer for counters
+      const statsSection =
+        document.querySelector(".counter").parentElement.parentElement
+          .parentElement;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !animated) {
+              animateCounters();
+              animated = true;
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      if (statsSection) {
+        observer.observe(statsSection);
+      }
+
+      // Custom Cursor (Desktop only)
+      if (window.innerWidth > 1024) {
+        const cursor = document.getElementById("cursor");
+        const cursorDot = document.getElementById("cursorDot");
+
+        document.addEventListener("mousemove", (e) => {
+          cursor.style.left = e.clientX + "px";
+          cursor.style.top = e.clientY + "px";
+          cursorDot.style.left = e.clientX + "px";
+          cursorDot.style.top = e.clientY + "px";
+        });
+
+        // Hover effect on links and buttons
+        const hoverElements = document.querySelectorAll("a, button, .group");
+
+        hoverElements.forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            cursor.style.transform = "translate(-50%, -50%) scale(1.5)";
+            cursor.style.borderColor = "#8B5CF6";
+          });
+
+          el.addEventListener("mouseleave", () => {
+            cursor.style.transform = "translate(-50%, -50%) scale(1)";
+            cursor.style.borderColor = "#3B82F6";
+          });
+        });
+      }
+
+      // Smooth scroll for all anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Form submission
+      document.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Xabaringiz yuborildi! Tez orada siz bilan bog'lanamiz.");
       });
     </script>
   </body>
